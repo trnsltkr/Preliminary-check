@@ -1,1 +1,70 @@
-# Preliminary-check
+# Preliminary-check: агент аудита технической документации
+
+Python-агент на Claude API. Он проверяет техническую документацию перед переводом и составляет список вопросов к автору.
+
+## Что делает
+
+1. Находит все файлы в указанной папке Google Диска (с учётом пагинации).
+2. Пропускает файлы, по которым в «Отправленных» Gmail уже есть письмо с темой `Вопросы к автору: <имя файла>`.
+3. Читает документ: Google Docs/Sheets/Slides, PDF (включая сканы и чертежи, Claude читает их визуально), DOCX с таблицами, XLSX, TXT/MD/CSV, изображения.
+4. Анализирует его через Claude по методике технического редактора-лингвиста:
+   - **Группа А**: лингвистические несоответствия (опечатки, грамматика, терминология, двусмысленности, аббревиатуры);
+   - **Группа Б**: технические несоответствия (значения, единицы, допуски, ссылки на стандарты, логика операций, расхождения текста, таблиц и чертежей);
+   - для каждого пункта указываются место в документе, проблема с цитатой, 2–3 варианта решения или перевода, обоснование и стандарты;
+   - номера стандартов (ГОСТ, ISO, IEC, ASME, ASTM, API) проверяются веб-поиском. Если стандарт не удалось подтвердить, номер не выводится, а в отчёте пишется «стандарт не подтверждён».
+5. Отправляет HTML-письмо со сквозной нумерацией вопросов и текстовой копией. Если документ прочитан не полностью, в письме есть предупреждение.
+
+За один запуск обрабатывается не больше 3 файлов (настраивается). Файлы на Диске не изменяются.
+
+## Установка
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env                                  # заполните значения
+```
+
+### Доступ к Google
+
+1. В [Google Cloud Console](https://console.cloud.google.com/) создайте проект и включите **Google Drive API** и **Gmail API**.
+2. Создайте OAuth Client ID типа **Desktop app** и скачайте `client_secret.json`.
+3. Выполните `python scripts/google_authorize.py client_secret.json`, войдите под аккаунтом, которому принадлежат папка и почта, и скопируйте выведенные значения в `.env`.
+
+Права доступа: `drive.readonly`, `gmail.readonly` (для проверки отправленных писем) и `gmail.send`.
+
+## Запуск
+
+```bash
+python -m audit_agent                 # папка на Диске → письма
+python -m audit_agent --dry-run       # без отправки писем, отчёты сохраняются в reports/
+python -m audit_agent --max-files 1   # ограничить число файлов за запуск
+python -m audit_agent --force         # обработать файлы повторно
+python -m audit_agent spec.pdf a.docx # аудит локальных файлов, нужен только ANTHROPIC_API_KEY
+```
+
+## Расписание через GitHub Actions
+
+В `.github/workflows/audit.yml` уже есть задание. Добавьте секреты репозитория (Settings → Secrets and variables → Actions): `ANTHROPIC_API_KEY`, `DRIVE_FOLDER_ID`, `REPORT_EMAIL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`. Затем раскомментируйте блок `schedule`.
+
+> Репозиторий публичный: храните ключи, ID папки и адрес почты только в `.env` или в секретах, а не в коде.
+
+## Структура
+
+```
+audit_agent/
+  __main__.py         CLI и сценарий запуска
+  config.py           настройки из окружения
+  document.py         чтение форматов
+  analyzer.py         запрос к Claude, веб-поиск, разбор JSON
+  render.py           HTML и текст письма
+  google_services.py  Google Диск и Gmail
+  prompts.py          методика аудита
+scripts/google_authorize.py
+tests/
+```
+
+## Тесты
+
+```bash
+pip install pytest && pytest -q
+```
