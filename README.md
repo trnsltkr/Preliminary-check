@@ -44,7 +44,38 @@ python -m audit_agent spec.pdf a.docx # аудит локальных файло
 
 ## Расписание через GitHub Actions
 
-В `.github/workflows/audit.yml` уже есть задание. Добавьте секреты репозитория (Settings → Secrets and variables → Actions): `ANTHROPIC_API_KEY`, `DRIVE_FOLDER_ID`, `REPORT_EMAIL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`. Затем раскомментируйте блок `schedule`.
+1. Добавьте секреты репозитория (Settings → Secrets and variables → Actions): `ANTHROPIC_API_KEY`, `DRIVE_FOLDER_ID`, `REPORT_EMAIL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`.
+2. Создайте файл `.github/workflows/audit.yml` (Add file → Create new file) с таким содержимым:
+
+```yaml
+name: Аудит документов
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 8 * * *"   # 08:07 UTC = 09:07 по Амстердаму зимой
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
+      - run: python -m audit_agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+```
+
+Если параллельно работает запланированная задача Claude с тем же сценарием, отключите одну из них, чтобы два запуска не обрабатывали одни и те же файлы одновременно.
 
 > Репозиторий публичный: храните ключи, ID папки и адрес почты только в `.env` или в секретах, а не в коде.
 
