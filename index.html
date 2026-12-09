@@ -98,7 +98,6 @@ td.num,th.num{text-align:right}
       <p>Опечатки, двусмысленности и противоречия — вопросы к автору до перевода.</p>
     </div>
     <div class="actions">
-      <button class="btn" id="sync" type="button">Синхронизировать</button>
       <button class="btn primary" id="upload" type="button">Загрузить документ</button>
     </div>
   </header>
@@ -216,10 +215,6 @@ fileInput.addEventListener('change', () => addFiles(fileInput.files));
 ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
-document.getElementById('sync').addEventListener('click', e => {
-  e.target.textContent = 'Синхронизировано';
-  setTimeout(() => { e.target.textContent = 'Синхронизировать'; }, 1500);
-});
 
 render();
 </script>
