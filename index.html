@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preliminary-check — аудит документации</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F4F5; --surface:#FFFFFF; --side:#26262A; --side-active:#3A3A40; --side-text:#E9E9EC;
+  --accent:#3C3C44; --accent-text:#33333A; --soft:#EAEAED; --text:#18181B; --muted:#5C5C66; --border:#E0E0E4;
+  --warn-bg:#FFF1D6; --warn-text:#7A4E00; --unconfirmed:#8A4B12;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg)}
+h1,h2{font-family:Manrope,sans-serif;margin:0}
+button{font:600 14px Inter,sans-serif;cursor:pointer}
+.app{display:flex;flex-wrap:wrap;min-height:100vh}
+.side{flex:1 1 232px;max-width:232px;padding:28px 18px;display:flex;flex-direction:column;gap:28px;background:var(--side);color:var(--side-text)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--side-active)}
+.brand b{font-family:Manrope,sans-serif;font-weight:800;font-size:16px;display:block}
+.brand small{font-size:12px;opacity:.8}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;text-decoration:none;font-size:14px;color:var(--side-text)}
+.nav a[aria-current]{background:var(--side-active);font-weight:600}
+.nav a:hover{background:var(--side-active)}
+.source{margin-top:auto;padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:6px;background:var(--side-active)}
+.source small{font-size:12px;opacity:.8}
+.dot{width:8px;height:8px;border-radius:50%;background:#7FD49B;display:inline-block}
+main{flex:999 1 560px;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+header h1{font-size:28px;font-weight:800}
+header p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.btn.primary{border:0;background:var(--accent);color:#fff}
+.btn:focus-visible,.drop:focus-within,.row:focus-visible,[role=tab]:focus-visible{outline:3px solid #8AB4F8;outline-offset:2px}
+.drop{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;border:2px dashed var(--border);background:var(--surface);cursor:pointer}
+.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--soft);color:var(--accent-text)}
+.drop b{font-size:14px;display:block}
+.drop span{font-size:13px;color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.list{flex:1 1 420px;min-width:0;border-radius:14px;overflow-x:auto;background:var(--surface);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);background:var(--bg);padding:12px 16px}
+td{padding:14px 16px;border-top:1px solid var(--border)}
+td.num,th.num{text-align:right}
+.row{cursor:pointer}
+.row:hover{background:#F8F8F9}
+.row[aria-selected=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.fname{font-weight:600}
+.meta{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.done{background:var(--soft);color:var(--accent-text)}
+.pill.work{background:var(--warn-bg);color:var(--warn-text)}
+.pill.queue{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+.panel{flex:0 1 470px;min-width:300px;padding:18px;border-radius:14px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--border)}
+.panel .label{font-size:12px;color:var(--muted)}
+.panel h2{font-size:18px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+.tabs{display:flex;gap:6px;padding:4px;border-radius:10px;background:var(--bg)}
+[role=tab]{flex:1;min-height:36px;border:0;border-radius:8px;font-size:13px;font-weight:500;background:transparent;color:var(--muted)}
+[role=tab][aria-selected=true]{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card{padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--border)}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .loc{font-size:13px;font-weight:700}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--accent-text);white-space:nowrap}
+.card p{margin:0;font-size:13px;line-height:1.45}
+.card .vars{font-size:13px;line-height:1.45;color:var(--muted)}
+.card .vars b{color:var(--text)}
+.std{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--accent-text)}
+.std.no{color:var(--unconfirmed)}
+.empty{font-size:14px;color:var(--muted);padding:24px 0;text-align:center}
+.foot{display:flex;gap:10px}
+.foot .btn{flex:1}
+.demo{font-size:12px;color:var(--muted)}
+@media (max-width:760px){.side{max-width:none;flex-basis:100%;gap:16px;padding:18px}.source{margin-top:0}main{padding:20px 16px}.panel{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Основное меню">
+  <div class="brand">
+    <div class="logo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></div>
+    <div><b>Preliminary-check</b><small>Аудит документации</small></div>
+  </div>
+  <div class="nav">
+    <a href="#" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Документы</a>
+    <a href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Отчёты</a>
+    <a href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Стандарты и глоссарий</a>
+    <a href="https://github.com/trnsltkr/Preliminary-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Код на GitHub</a>
+  </div>
+  <div class="source">
+    <small>Источник</small>
+    <b style="font-size:14px">Google Диск · Questions</b>
+    <span style="font-size:12px;display:flex;align-items:center;gap:6px"><span class="dot"></span>Подключено</span>
+  </div>
+</nav>
+
+<main>
+  <header>
+    <div>
+      <h1>Документы на проверку</h1>
+      <p>Опечатки, двусмысленности и противоречия — вопросы к автору до перевода.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="sync" type="button">Синхронизировать</button>
+      <button class="btn primary" id="upload" type="button">Загрузить документ</button>
+    </div>
+  </header>
+
+  <label class="drop" id="drop">
+    <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
+    <span><b>Перетащите файлы сюда или выберите на компьютере</b><span>PDF (включая сканы и чертежи), DOCX, XLSX, Google Docs, TXT, изображения</span></span>
+    <input type="file" id="file" multiple hidden accept=".pdf,.docx,.xlsx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp">
+  </label>
+
+  <div class="cols">
+    <section class="list" aria-label="Список документов">
+      <table>
+        <thead><tr><th>Документ</th><th>Статус</th><th class="num">Вопросы</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <section class="panel" aria-label="Вопросы к автору">
+      <div><span class="label">Вопросы к автору</span><h2 id="title"></h2></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-a" aria-selected="true" type="button"></button>
+        <button role="tab" id="tab-b" aria-selected="false" type="button"></button>
+      </div>
+      <div id="cards" style="display:flex;flex-direction:column;gap:12px" role="tabpanel"></div>
+      <div class="foot">
+        <button class="btn" type="button">Полный отчёт</button>
+        <button class="btn primary" type="button">Отправить автору</button>
+      </div>
+    </section>
+  </div>
+  <p class="demo">Демо-интерфейс: в списке показаны примеры. Сам аудит выполняет агент из этого репозитория (python -m audit_agent).</p>
+</main>
+</div>
+
+<script>
+const OK = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+const NO = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>';
+
+// Пример данных для демонстрации интерфейса
+const docs = [
+  { name: 'Паспорт безопасности Полиэтилен HD.pdf', meta: 'PDF · 24 стр.', status: 'done', countA: 7, countB: 5,
+    a: [
+      { loc: 'Раздел 2, п. 2.3', tag: 'Опечатка', quote: 'давленее рабочее 1,6 МПа', problem: 'орфографическая ошибка и нестандартный порядок слов.', vars: ['рабочее давление 1,6 МПа', 'давление рабочее — 1,6 МПа'], std: 'ГОСТ 2.105-2019', ok: true },
+      { loc: 'Табл. 1, примечание 3', tag: 'Аббревиатура', quote: 'ПЭНД', problem: 'аббревиатура не расшифрована при первом упоминании.', vars: ['полиэтилен низкого давления (ПЭНД)', 'HDPE'], std: '', ok: false }
+    ],
+    b: [
+      { loc: 'Раздел 9, табл. 4', tag: 'Единицы', quote: 'плотность 0,95 кг/м³', problem: 'значение не соответствует порядку величины для полиэтилена; вероятно, г/см³.', vars: ['0,95 г/см³', '950 кг/м³'], std: '', ok: false }
+    ] },
+  { name: 'ТУ трубопровод DN150.docx', meta: 'DOCX · 11 стр.', status: 'done', countA: 5, countB: 3, a: [], b: [] },
+  { name: 'Спецификация арматуры.xlsx', meta: 'XLSX · 3 листа', status: 'work' },
+  { name: 'Чертёж узла А-12.pdf', meta: 'PDF · скан', status: 'queue' }
+];
+const STATUS = { done: ['Проверен', 'done'], work: ['Анализируется', 'work'], queue: ['В очереди', 'queue'] };
+let selected = 0, group = 'a';
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function renderRows() {
+  const tbody = document.getElementById('rows');
+  tbody.innerHTML = docs.map((d, i) => {
+    const [label, cls] = STATUS[d.status];
+    const n = d.status === 'done' ? d.countA + d.countB : '—';
+    return `<tr class="row" tabindex="0" data-i="${i}" aria-selected="${i === selected}">
+      <td><div class="fname">${esc(d.name)}</div><div class="meta">${esc(d.meta)}</div></td>
+      <td><span class="pill ${cls}">${label}</span></td>
+      <td class="num" style="font-weight:600${d.status === 'done' ? '' : ';color:var(--muted)'}">${n}</td></tr>`;
+  }).join('');
+  tbody.querySelectorAll('.row').forEach(r => {
+    const pick = () => { selected = +r.dataset.i; group = 'a'; render(); };
+    r.addEventListener('click', pick);
+    r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+}
+
+function renderPanel() {
+  const d = docs[selected];
+  document.getElementById('title').textContent = d.name;
+  const done = d.status === 'done';
+  const tabA = document.getElementById('tab-a'), tabB = document.getElementById('tab-b');
+  tabA.textContent = 'А. Лингвистические' + (done ? ' · ' + d.countA : '');
+  tabB.textContent = 'Б. Технические' + (done ? ' · ' + d.countB : '');
+  tabA.setAttribute('aria-selected', group === 'a');
+  tabB.setAttribute('aria-selected', group === 'b');
+  const cards = document.getElementById('cards');
+  if (!done) {
+    cards.innerHTML = `<div class="empty">${d.status === 'work' ? 'Документ анализируется. Вопросы появятся после проверки.' : 'Документ в очереди на проверку.'}</div>`;
+    return;
+  }
+  const items = d[group] || [];
+  const offset = group === 'b' ? d.countA : 0;
+  cards.innerHTML = items.length ? items.map((q, i) => `
+    <article class="card">
+      <div class="top"><span class="loc">${offset + i + 1}. ${esc(q.loc)}</span><span class="tag">${esc(q.tag)}</span></div>
+      <p>«<i>${esc(q.quote)}</i>» — ${esc(q.problem)}</p>
+      <div class="vars"><b>Варианты:</b> ${q.vars.map(v => '«' + esc(v) + '»').join('; ')}</div>
+      ${q.ok ? `<div class="std">${OK}${esc(q.std)} — подтверждён</div>` : `<div class="std no">${NO}Стандарт не подтверждён</div>`}
+    </article>`).join('') : '<div class="empty">Откройте полный отчёт, чтобы увидеть все вопросы.</div>';
+}
+
+function render() { renderRows(); renderPanel(); }
+
+document.getElementById('tab-a').addEventListener('click', () => { group = 'a'; renderPanel(); });
+document.getElementById('tab-b').addEventListener('click', () => { group = 'b'; renderPanel(); });
+
+const fileInput = document.getElementById('file'), drop = document.getElementById('drop');
+function addFiles(list) {
+  for (const f of list) {
+    const ext = (f.name.split('.').pop() || '').toUpperCase();
+    docs.push({ name: f.name, meta: ext + ' · ' + Math.max(1, Math.round(f.size / 1024)) + ' КБ', status: 'queue' });
+  }
+  render();
+}
+document.getElementById('upload').addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', () => addFiles(fileInput.files));
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+document.getElementById('sync').addEventListener('click', e => {
+  e.target.textContent = 'Синхронизировано';
+  setTimeout(() => { e.target.textContent = 'Синхронизировать'; }, 1500);
+});
+
+render();
+</script>
+</body>
+</html>
