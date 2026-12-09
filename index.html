@@ -26,9 +26,6 @@ button{font:600 14px Inter,sans-serif;cursor:pointer}
 .nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;text-decoration:none;font-size:14px;color:var(--side-text)}
 .nav a[aria-current]{background:var(--side-active);font-weight:600}
 .nav a:hover{background:var(--side-active)}
-.source{margin-top:auto;padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:6px;background:var(--side-active)}
-.source small{font-size:12px;opacity:.8}
-.dot{width:8px;height:8px;border-radius:50%;background:#7FD49B;display:inline-block}
 main{flex:999 1 560px;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:16px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
 header h1{font-size:28px;font-weight:800}
@@ -76,7 +73,7 @@ td.num,th.num{text-align:right}
 .foot{display:flex;gap:10px}
 .foot .btn{flex:1}
 .demo{font-size:12px;color:var(--muted)}
-@media (max-width:760px){.side{max-width:none;flex-basis:100%;gap:16px;padding:18px}.source{margin-top:0}main{padding:20px 16px}.panel{flex-basis:100%}}
+@media (max-width:760px){.side{max-width:none;flex-basis:100%;gap:16px;padding:18px}main{padding:20px 16px}.panel{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -91,11 +88,6 @@ td.num,th.num{text-align:right}
     <a href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Отчёты</a>
     <a href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Стандарты и глоссарий</a>
     <a href="https://github.com/trnsltkr/Preliminary-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Код на GitHub</a>
-  </div>
-  <div class="source">
-    <small>Источник</small>
-    <b style="font-size:14px">Google Диск · Questions</b>
-    <span style="font-size:12px;display:flex;align-items:center;gap:6px"><span class="dot"></span>Подключено</span>
   </div>
 </nav>
 
@@ -133,8 +125,7 @@ td.num,th.num{text-align:right}
       </div>
       <div id="cards" style="display:flex;flex-direction:column;gap:12px" role="tabpanel"></div>
       <div class="foot">
-        <button class="btn" type="button">Полный отчёт</button>
-        <button class="btn primary" type="button">Отправить автору</button>
+        <button class="btn primary" type="button">Полный отчёт</button>
       </div>
     </section>
   </div>
