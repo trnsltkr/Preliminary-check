@@ -9,11 +9,14 @@
 <style>
 :root{
   --bg:#F4F4F5; --surface:#FFFFFF; --side:#26262A; --side-active:#3A3A40; --side-text:#E9E9EC;
-  --accent:#3C3C44; --soft:#EAEAED; --text:#18181B; --muted:#5C5C66; --border:#E0E0E4;
+  --accent:#3C3C44; --accent-text:#33333A; --soft:#EAEAED; --text:#18181B; --muted:#5C5C66; --border:#E0E0E4;
+  --warn-bg:#FFF1D6; --warn-text:#7A4E00; --error:#A1261A;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg)}
-h1,h2,h3{font-family:Manrope,sans-serif;margin:0}
+h1,h2{font-family:Manrope,sans-serif;margin:0}
+button{font:600 14px Inter,sans-serif;cursor:pointer}
+[hidden]{display:none!important}
 .app{display:flex;flex-wrap:wrap;min-height:100vh}
 .side{flex:1 1 232px;max-width:232px;padding:28px 18px;display:flex;flex-direction:column;gap:28px;background:var(--side);color:var(--side-text)}
 .brand{display:flex;align-items:center;gap:12px}
@@ -24,26 +27,54 @@ h1,h2,h3{font-family:Manrope,sans-serif;margin:0}
 .nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;text-decoration:none;font-size:14px;color:var(--side-text)}
 .nav a[aria-current]{background:var(--side-active);font-weight:600}
 .nav a:hover{background:var(--side-active)}
-main{flex:999 1 560px;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:20px;max-width:980px}
+.logout{margin-top:auto;background:none;border:1px solid var(--side-active);color:var(--side-text);border-radius:10px;height:40px;font-weight:500}
+main{flex:999 1 560px;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:16px}
 header h1{font-size:28px;font-weight:800}
 header p{margin:6px 0 0;font-size:14px;color:var(--muted)}
-a:focus-visible{outline:3px solid #8AB4F8;outline-offset:2px}
-.upload{display:flex;align-items:center;gap:16px;padding:20px;border-radius:14px;border:2px dashed var(--border);background:var(--surface);color:var(--text);text-decoration:none}
-.upload:hover{border-color:var(--accent);background:var(--soft)}
-.upload .ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--accent);color:#fff}
-.upload b{font-size:18px;display:block;font-family:Manrope,sans-serif;color:var(--text)}
-.upload span{font-size:13px;color:var(--muted)}
-.upload .go{margin-left:auto;color:var(--muted);flex-shrink:0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.step{padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
-.step .n{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--soft);font-weight:700;font-size:14px}
-.step h3{font-size:16px}
-.step p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
-.step a{color:var(--text);font-weight:600}
-.note{padding:16px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:14px;line-height:1.55;color:var(--muted)}
-.note b{color:var(--text)}
-.btn{align-self:flex-start;height:44px;padding:0 18px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;border:0;background:var(--accent);color:#fff}
-@media (max-width:760px){.side{max-width:none;flex-basis:100%;gap:16px;padding:18px}main{padding:20px 16px}}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.btn.primary{border:0;background:var(--accent);color:#fff}
+.btn:focus-visible,.drop:focus-within,.row:focus-visible,[role=tab]:focus-visible,input:focus-visible{outline:3px solid #8AB4F8;outline-offset:2px}
+.notice{padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5;background:var(--surface);border:1px solid var(--border)}
+.notice.err{border-color:#E8B4AE;background:#FDF1EF;color:var(--error)}
+.login{max-width:420px;padding:24px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:14px}
+.login label{font-size:13px;font-weight:600}
+.login input[type=password]{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);font:14px Inter,sans-serif}
+.login .remember{display:flex;align-items:center;gap:8px;font-weight:400}
+.drop{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;border:2px dashed var(--border);background:var(--surface);cursor:pointer}
+.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--accent);color:#fff}
+.drop b{font-size:16px;display:block;font-family:Manrope,sans-serif;color:var(--text)}
+.drop span{font-size:13px;color:var(--muted)}
+.email{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.email label{font-weight:600;color:var(--text)}
+.email input{flex:1 1 260px;max-width:360px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--border);font:14px Inter,sans-serif;background:var(--surface)}
+.status-line{font-size:13px;color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.list{flex:1 1 420px;min-width:0;border-radius:14px;overflow-x:auto;background:var(--surface);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);background:var(--bg);padding:12px 16px}
+td{padding:14px 16px;border-top:1px solid var(--border)}
+td.num,th.num{text-align:right}
+.row{cursor:pointer}
+.row:hover{background:#F8F8F9}
+.row[aria-selected=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.fname{font-weight:600;overflow-wrap:anywhere}
+.meta{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.done{background:var(--soft);color:var(--accent-text)}
+.pill.work{background:var(--warn-bg);color:var(--warn-text)}
+.pill.queue{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+.panel{flex:0 1 520px;min-width:300px;padding:18px;border-radius:14px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--border)}
+.panel .label{font-size:12px;color:var(--muted)}
+.panel h2{font-size:18px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+.tabs{display:flex;gap:6px;padding:4px;border-radius:10px;background:var(--bg)}
+[role=tab]{flex:1;min-height:36px;border:0;border-radius:8px;font-size:13px;font-weight:500;background:transparent;color:var(--muted)}
+[role=tab][aria-selected=true]{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.report{width:100%;height:520px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.empty{font-size:14px;color:var(--muted);padding:24px 8px;text-align:center;line-height:1.5}
+.foot{display:flex;gap:10px}
+.foot .btn{flex:1}
+@media (max-width:760px){.side{max-width:none;flex-basis:100%;gap:16px;padding:18px}.logout{margin-top:0}main{padding:20px 16px}.panel{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -55,10 +86,10 @@ a:focus-visible{outline:3px solid #8AB4F8;outline-offset:2px}
   </div>
   <div class="nav">
     <a href="#" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Документы</a>
-    <a href="https://drive.google.com/drive/folders/1NFOcMkz-FmjWbH-LIpSlhqEwTjjosHKZ" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Папка на Google Диске</a>
     <a href="https://drive.google.com/drive/folders/19eF_MH-W-i_CvUkSb1gdLLv05iGO0wjF" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Результаты</a>
     <a href="https://github.com/trnsltkr/Preliminary-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Код на GitHub</a>
   </div>
+  <button class="logout" id="logout" type="button" hidden>Выйти</button>
 </nav>
 
 <main>
@@ -67,35 +98,292 @@ a:focus-visible{outline:3px solid #8AB4F8;outline-offset:2px}
     <p>Опечатки, двусмысленности и противоречия — вопросы к автору до перевода.</p>
   </header>
 
-  <a class="upload" href="https://drive.google.com/drive/folders/1NFOcMkz-FmjWbH-LIpSlhqEwTjjosHKZ" target="_blank" rel="noopener">
-    <span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
-    <span><b>Загрузить</b><span>Откроется папка на Google Диске — перетащите туда файл. PDF (включая сканы и чертежи), DOCX, XLSX, Google Docs, TXT, изображения.</span></span>
-    <svg class="go" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-  </a>
+  <div class="notice err" id="error" role="alert" hidden></div>
 
-  <section class="steps" aria-label="Как это работает">
-    <div class="step">
-      <span class="n">1</span>
-      <h3>Загрузите документ</h3>
-      <p>Нажмите «Загрузить» — откроется папка на Google Диске. Перетащите файл в окно или выберите «Создать → Загрузить файлы».</p>
-    </div>
-    <div class="step">
-      <span class="n">2</span>
-      <h3>Дождитесь проверки</h3>
-      <p>Агент запускается каждый час с 8:00 до 22:00 и проверяет новые файлы из папки: опечатки, терминология, единицы, допуски и ссылки на стандарты.</p>
-    </div>
-    <div class="step">
-      <span class="n">3</span>
-      <h3>Получите вопросы</h3>
-      <p>Отчёт «Вопросы к автору: имя файла» с группами А и Б появится в разделе «Результаты» и придёт письмом вам и тому, кто загрузил файл. <a href="https://drive.google.com/drive/folders/19eF_MH-W-i_CvUkSb1gdLLv05iGO0wjF" target="_blank" rel="noopener">Открыть «Результаты»</a></p>
-    </div>
-  </section>
+  <div class="notice" id="setup" hidden>
+    Страница ещё не подключена к Google Apps Script. Укажите адрес веб-приложения в константе <code>API_URL</code>
+    в файле <code>index.html</code> — инструкция в README репозитория.
+  </div>
 
-  <div class="note">
-    <b>Нет доступа к папке?</b> Google Диск сам покажет кнопку «Запросить доступ» — владелец получит запрос по почте. После одобрения нажмите «Загрузить» ещё раз.
-    Исправленную версию уже проверенного документа загружайте под новым именем, иначе агент её пропустит.
+  <form class="login" id="login" hidden>
+    <h2 style="font-size:18px">Вход</h2>
+    <label for="pw">Пароль доступа</label>
+    <input type="password" id="pw" autocomplete="current-password" required>
+    <label class="remember"><input type="checkbox" id="remember" checked> Запомнить на этом устройстве</label>
+    <button class="btn primary" type="submit">Войти</button>
+  </form>
+
+  <div id="workspace" hidden style="display:flex;flex-direction:column;gap:16px">
+    <label class="drop" id="drop">
+      <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
+      <span><b>Загрузить</b><span>PDF (включая сканы и чертежи), DOCX, XLSX, TXT, изображения · до 20 МБ</span></span>
+      <input type="file" id="file" multiple hidden accept=".pdf,.docx,.xlsx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp">
+    </label>
+    <div class="email">
+      <label for="email">Email для результатов</label>
+      <input type="email" id="email" placeholder="необязательно — отчёт придёт и сюда" autocomplete="email">
+    </div>
+    <div class="status-line" id="statusLine">Загрузка списка…</div>
+
+    <div class="cols">
+      <section class="list" aria-label="Список документов">
+        <table>
+          <thead><tr><th>Документ</th><th>Статус</th><th class="num">Вопросы</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="noDocs" hidden>Документов пока нет. Нажмите «Загрузить».</div>
+      </section>
+
+      <section class="panel" aria-label="Вопросы к автору" id="panel" hidden>
+        <div>
+          <span class="label">Вопросы к автору</span>
+          <h2 id="title"></h2>
+        </div>
+        <div id="pending" class="empty" hidden></div>
+        <div id="result" style="display:flex;flex-direction:column;gap:12px" hidden>
+          <div class="tabs" role="tablist">
+            <button role="tab" id="tab-a" type="button"></button>
+            <button role="tab" id="tab-b" type="button"></button>
+          </div>
+          <iframe class="report" id="report" title="Отчёт" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+          <div class="foot"><button class="btn primary" id="full" type="button">Полный отчёт</button></div>
+        </div>
+      </section>
+    </div>
   </div>
 </main>
 </div>
+
+<script>
+// Адрес веб-приложения Google Apps Script (заканчивается на /exec).
+const API_URL = '';
+const REFRESH_MS = 60000;
+const MAX_BYTES = 20 * 1024 * 1024;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let password = '';
+let docs = [];
+let uploading = [];
+let selectedId = null;
+let view = 'a';
+let timer = null;
+
+// ---------- Хранение на устройстве ----------
+function load(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
+function save(key, value) { try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {} }
+
+// ---------- Запросы к Apps Script ----------
+async function call(action, extra) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },  // простой запрос без preflight
+    body: JSON.stringify(Object.assign({ action, password }, extra || {})),
+  });
+  const data = await res.json();
+  if (!data.ok) {
+    if (data.error === 'unauthorized') { logout('Неверный пароль'); throw new Error('unauthorized'); }
+    throw new Error(data.error || 'Ошибка сервера');
+  }
+  return data;
+}
+
+function showError(msg) {
+  $('error').textContent = msg;
+  $('error').hidden = !msg;
+}
+
+// ---------- Разбор отчёта ----------
+function parseReport(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const heads = Array.from(doc.querySelectorAll('h3'));
+  const pick = (...words) => heads.find((h) => words.some((w) => h.textContent.includes(w)));
+  const section = (h) => {
+    if (!h) return null;
+    const nodes = [h];
+    for (let n = h.nextElementSibling; n && n.tagName !== 'H3'; n = n.nextElementSibling) nodes.push(n);
+    let count = 0;
+    nodes.forEach((n) => {
+      const lists = n.tagName === 'OL' ? [n] : Array.from(n.querySelectorAll('ol'));
+      lists.forEach((ol) => { count += Array.from(ol.children).filter((c) => c.tagName === 'LI').length; });
+    });
+    return { html: nodes.map((n) => n.outerHTML).join(''), count };
+  };
+  return {
+    a: section(pick('Лингвист', 'А.')),
+    b: section(pick('Техническ', 'Б.')),
+    full: doc.body ? doc.body.innerHTML : html,
+  };
+}
+
+function reportDoc(body) {
+  return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><base target="_blank">' +
+    '<style>body{margin:16px;font:14px/1.55 Inter,system-ui,sans-serif;color:#18181B}' +
+    'h2{font-size:17px}h3{font-size:15px;margin:18px 0 8px}ol{padding-left:22px}li{margin-bottom:14px}' +
+    'ul{padding-left:18px;margin:4px 0}a{color:#33333A}</style></head><body>' + body + '</body></html>';
+}
+
+// ---------- Отрисовка ----------
+function sizeLabel(bytes) {
+  if (!bytes) return '';
+  return bytes > 1048576 ? (bytes / 1048576).toFixed(1) + ' МБ' : Math.max(1, Math.round(bytes / 1024)) + ' КБ';
+}
+function extLabel(name) {
+  const dot = name.lastIndexOf('.');
+  return dot > 0 ? name.slice(dot + 1).toUpperCase() : 'Файл';
+}
+
+function allRows() {
+  return uploading.map((u) => ({ id: 'up:' + u.name, name: u.name, size: u.size, status: 'uploading' })).concat(docs);
+}
+
+function renderRows() {
+  const rows = allRows();
+  $('noDocs').hidden = rows.length > 0;
+  $('rows').innerHTML = rows.map((d) => {
+    const status = d.status === 'done' ? ['Проверен', 'done']
+      : d.status === 'uploading' ? ['Загружается', 'work'] : ['Ожидает проверки', 'queue'];
+    const count = d.status === 'done' && d.parsed
+      ? ((d.parsed.a ? d.parsed.a.count : 0) + (d.parsed.b ? d.parsed.b.count : 0)) : '—';
+    const meta = [extLabel(d.name), sizeLabel(d.size)].filter(Boolean).join(' · ');
+    return '<tr class="row" tabindex="0" data-id="' + esc(d.id) + '" aria-selected="' + (d.id === selectedId) + '">' +
+      '<td><div class="fname">' + esc(d.name) + '</div><div class="meta">' + esc(meta) + '</div></td>' +
+      '<td><span class="pill ' + status[1] + '">' + status[0] + '</span></td>' +
+      '<td class="num" style="font-weight:600' + (d.status === 'done' ? '' : ';color:var(--muted)') + '">' + count + '</td></tr>';
+  }).join('');
+  $('rows').querySelectorAll('.row').forEach((r) => {
+    const pick = () => { selectedId = r.dataset.id; view = 'a'; render(); };
+    r.addEventListener('click', pick);
+    r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+}
+
+function renderPanel() {
+  const d = allRows().find((x) => x.id === selectedId);
+  $('panel').hidden = !d;
+  if (!d) return;
+  $('title').textContent = d.name;
+
+  const done = d.status === 'done' && d.parsed;
+  $('result').hidden = !done;
+  $('pending').hidden = !!done;
+  if (!done) {
+    $('pending').textContent = d.status === 'uploading'
+      ? 'Файл загружается…'
+      : 'Файл ждёт проверки. Агент запускается каждый час с 8:00 до 22:00, результат появится здесь автоматически.';
+    return;
+  }
+  const p = d.parsed;
+  $('tab-a').textContent = 'А. Лингвистические · ' + (p.a ? p.a.count : 0);
+  $('tab-b').textContent = 'Б. Технические · ' + (p.b ? p.b.count : 0);
+  $('tab-a').setAttribute('aria-selected', view === 'a');
+  $('tab-b').setAttribute('aria-selected', view === 'b');
+  $('full').textContent = view === 'full' ? 'Показать по группам' : 'Полный отчёт';
+  const part = view === 'full' ? p.full : (view === 'a' ? p.a : p.b);
+  const body = typeof part === 'string' ? part : (part ? part.html : '<p>Раздел не найден в отчёте.</p>');
+  $('report').srcdoc = reportDoc(body);
+}
+
+function render() {
+  if (!selectedId || !allRows().some((r) => r.id === selectedId)) selectedId = allRows().length ? allRows()[0].id : null;
+  renderRows();
+  renderPanel();
+}
+
+// ---------- Действия ----------
+async function refresh() {
+  try {
+    const data = await call('list');
+    docs = data.files.map((f) => Object.assign(f, { parsed: f.reportHtml ? parseReport(f.reportHtml) : null }));
+    const pending = docs.filter((d) => d.status !== 'done').length;
+    $('statusLine').textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) +
+      (pending ? ' · ожидают проверки: ' + pending : '');
+    showError('');
+    render();
+  } catch (e) {
+    if (e.message !== 'unauthorized') showError('Не удалось получить список: ' + e.message);
+  }
+}
+
+function readBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] || '');
+    r.onerror = () => reject(new Error('Не удалось прочитать файл'));
+    r.readAsDataURL(file);
+  });
+}
+
+async function uploadFiles(list) {
+  const email = $('email').value.trim();
+  if (email && !$('email').checkValidity()) { showError('Проверьте email для результатов'); return; }
+  save('pc_email', email);
+  for (const f of Array.from(list)) {
+    if (f.size > MAX_BYTES) { showError('Файл «' + f.name + '» больше 20 МБ'); continue; }
+    const item = { name: f.name, size: f.size };
+    uploading.push(item);
+    selectedId = 'up:' + f.name;
+    render();
+    try {
+      const data = await readBase64(f);
+      const res = await call('upload', { name: f.name, mimeType: f.type || 'application/octet-stream', data, email });
+      selectedId = res.file.id;
+    } catch (e) {
+      if (e.message !== 'unauthorized') showError('Не удалось загрузить «' + f.name + '»: ' + e.message);
+    } finally {
+      uploading = uploading.filter((u) => u !== item);
+    }
+  }
+  await refresh();
+}
+
+function showWorkspace(on) {
+  $('workspace').hidden = !on;
+  $('logout').hidden = !on;
+  $('login').hidden = on;
+  clearInterval(timer);
+  if (on) {
+    refresh();
+    timer = setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
+  }
+}
+
+function logout(message) {
+  password = '';
+  save('pc_password', '');
+  docs = [];
+  selectedId = null;
+  showWorkspace(false);
+  showError(message || '');
+}
+
+$('login').addEventListener('submit', (e) => {
+  e.preventDefault();
+  password = $('pw').value;
+  if ($('remember').checked) save('pc_password', password);
+  $('pw').value = '';
+  showError('');
+  showWorkspace(true);
+});
+$('logout').addEventListener('click', () => logout(''));
+$('tab-a').addEventListener('click', () => { view = 'a'; renderPanel(); });
+$('tab-b').addEventListener('click', () => { view = 'b'; renderPanel(); });
+$('full').addEventListener('click', () => { view = view === 'full' ? 'a' : 'full'; renderPanel(); });
+
+const fileInput = $('file'), drop = $('drop');
+fileInput.addEventListener('change', () => { uploadFiles(fileInput.files); fileInput.value = ''; });
+['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => uploadFiles(e.dataTransfer.files));
+
+$('email').value = load('pc_email');
+if (!API_URL) {
+  $('setup').hidden = false;
+} else {
+  password = load('pc_password');
+  showWorkspace(!!password);
+}
+</script>
 </body>
 </html>
