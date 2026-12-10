@@ -6,6 +6,7 @@
 <title>Preliminary-check — аудит документации</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
   --bg:#F4F4F5; --surface:#FFFFFF; --side:#26262A; --side-active:#3A3A40; --side-text:#E9E9EC;
@@ -27,25 +28,23 @@ button{font:600 14px Inter,sans-serif;cursor:pointer}
 .nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;text-decoration:none;font-size:14px;color:var(--side-text)}
 .nav a[aria-current]{background:var(--side-active);font-weight:600}
 .nav a:hover{background:var(--side-active)}
-.logout{margin-top:auto;background:none;border:1px solid var(--side-active);color:var(--side-text);border-radius:10px;height:40px;font-weight:500}
+.account{margin-top:auto;display:flex;flex-direction:column;gap:8px;font-size:12px}
+.account span{opacity:.8;overflow-wrap:anywhere}
+.logout{background:none;border:1px solid var(--side-active);color:var(--side-text);border-radius:10px;height:40px;font-weight:500}
 main{flex:999 1 560px;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:16px}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
 header h1{font-size:28px;font-weight:800}
 header p{margin:6px 0 0;font-size:14px;color:var(--muted)}
-.btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.primary{border:0;background:var(--accent);color:#fff}
-.btn:disabled{opacity:.6;cursor:default}
-.btn:focus-visible,.drop:focus-within,.row:focus-visible,[role=tab]:focus-visible,input:focus-visible{outline:3px solid #8AB4F8;outline-offset:2px}
+.btn:focus-visible,.drop:focus-within,.row:focus-visible,[role=tab]:focus-visible{outline:3px solid #8AB4F8;outline-offset:2px}
 .notice{padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5;background:var(--surface);border:1px solid var(--border)}
 .notice.err{border-color:#E8B4AE;background:#FDF1EF;color:var(--error)}
-.login{max-width:420px;padding:24px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:14px}
-.login label{font-size:13px;font-weight:600}
-.login input[type=password]{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);font:14px Inter,sans-serif}
-.login .remember{display:flex;align-items:center;gap:8px;font-weight:400}
+.signin{max-width:460px;padding:24px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:14px}
+.signin p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 .drop{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;border:2px dashed var(--border);background:var(--surface);cursor:pointer}
 .drop.over{border-color:var(--accent);background:var(--soft)}
-.drop .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--soft);color:var(--accent-text)}
-.drop b{font-size:14px;display:block}
+.drop .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--accent);color:#fff}
+.drop b{font-size:16px;display:block}
 .drop span{font-size:13px;color:var(--muted)}
 .status-line{font-size:13px;color:var(--muted)}
 .cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
@@ -74,7 +73,14 @@ td.num,th.num{text-align:right}
 .empty{font-size:14px;color:var(--muted);padding:24px 8px;text-align:center;line-height:1.5}
 .foot{display:flex;gap:10px}
 .foot .btn{flex:1}
-@media (max-width:760px){.side{max-width:none;flex-basis:100%;gap:16px;padding:18px}.logout{margin-top:0}main{padding:20px 16px}.panel{flex-basis:100%}}
+dialog{border:0;border-radius:16px;padding:0;max-width:480px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(24,24,27,.45)}
+.dlg{padding:24px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{font-size:20px}
+.dlg p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.dlg ul{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
+.dlg .actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media (max-width:760px){.side{max-width:none;flex-basis:100%;gap:16px;padding:18px}.account{margin-top:0}main{padding:20px 16px}.panel{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -86,39 +92,38 @@ td.num,th.num{text-align:right}
   </div>
   <div class="nav">
     <a href="#" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Документы</a>
+    <a id="folderLink" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Папка на Google Диске</a>
     <a href="https://github.com/trnsltkr/Preliminary-check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Код на GitHub</a>
   </div>
-  <button class="logout" id="logout" type="button" hidden>Выйти</button>
+  <div class="account" id="account" hidden>
+    <span id="accountName"></span>
+    <button class="logout" id="logout" type="button">Выйти</button>
+  </div>
 </nav>
 
 <main>
   <header>
-    <div>
-      <h1>Документы на проверку</h1>
-      <p>Опечатки, двусмысленности и противоречия — вопросы к автору до перевода.</p>
-    </div>
-    <button class="btn primary" id="upload" type="button" hidden>Загрузить документ</button>
+    <h1>Документы на проверку</h1>
+    <p>Опечатки, двусмысленности и противоречия — вопросы к автору до перевода.</p>
   </header>
 
   <div class="notice err" id="error" role="alert" hidden></div>
 
   <div class="notice" id="setup" hidden>
-    Страница ещё не подключена к Google Apps Script. Укажите адрес веб-приложения в константе <code>API_URL</code>
+    Страница ещё не подключена к Google. Укажите Client ID в константе <code>CLIENT_ID</code>
     в файле <code>index.html</code> — инструкция в README репозитория.
   </div>
 
-  <form class="login" id="login" hidden>
+  <section class="signin" id="signin" hidden>
     <h2 style="font-size:18px">Вход</h2>
-    <label for="pw">Пароль доступа</label>
-    <input type="password" id="pw" autocomplete="current-password" required>
-    <label class="remember"><input type="checkbox" id="remember" checked> Запомнить на этом устройстве</label>
-    <button class="btn primary" type="submit">Войти</button>
-  </form>
+    <p>Войдите через Google, чтобы загружать документы в папку на Google Диске и видеть результаты проверки.</p>
+    <button class="btn primary" id="signinBtn" type="button">Войти через Google</button>
+  </section>
 
   <div id="workspace" hidden style="display:flex;flex-direction:column;gap:16px">
     <label class="drop" id="drop">
       <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
-      <span><b>Перетащите файлы сюда или выберите на компьютере</b><span>PDF (включая сканы и чертежи), DOCX, XLSX, TXT, изображения · до 20 МБ</span></span>
+      <span><b>Загрузить</b><span>PDF (включая сканы и чертежи), DOCX, XLSX, TXT, изображения · файл попадёт в папку на Google Диске</span></span>
       <input type="file" id="file" multiple hidden accept=".pdf,.docx,.xlsx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp">
     </label>
     <div class="status-line" id="statusLine">Загрузка списка…</div>
@@ -129,7 +134,7 @@ td.num,th.num{text-align:right}
           <thead><tr><th>Документ</th><th>Статус</th><th class="num">Вопросы</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
-        <div class="empty" id="noDocs" hidden>Документов пока нет. Загрузите первый файл.</div>
+        <div class="empty" id="noDocs" hidden>Документов пока нет. Нажмите «Загрузить».</div>
       </section>
 
       <section class="panel" aria-label="Вопросы к автору" id="panel" hidden>
@@ -153,45 +158,239 @@ td.num,th.num{text-align:right}
 </main>
 </div>
 
-<script>
-// Адрес веб-приложения Google Apps Script (заканчивается на /exec).
-const API_URL = '';
-const REFRESH_MS = 60000;
-const MAX_BYTES = 20 * 1024 * 1024;
+<dialog id="consent" aria-labelledby="consentTitle">
+  <div class="dlg">
+    <h2 id="consentTitle">Нужен доступ к Google</h2>
+    <p>Сейчас откроется окно Google. Разрешите странице:</p>
+    <ul>
+      <li><b>Google Диск</b> — загружать документы в папку на проверку и показывать её содержимое;</li>
+      <li><b>Gmail, только чтение</b> — находить письма «Вопросы к автору» с результатами проверки.</li>
+    </ul>
+    <p>Страница ничего не удаляет и не отправляет письма. Доступ действует, пока открыта вкладка; отозвать его можно в любой момент в настройках аккаунта Google.</p>
+    <p id="consentNote" hidden></p>
+    <div class="actions">
+      <button class="btn" type="button" id="consentCancel">Отмена</button>
+      <button class="btn primary" type="button" id="consentOk">Продолжить</button>
+    </div>
+  </div>
+</dialog>
 
+<dialog id="noAccess" aria-labelledby="noAccessTitle">
+  <div class="dlg">
+    <h2 id="noAccessTitle">Нет доступа к папке</h2>
+    <p>У аккаунта <b id="noAccessUser"></b> нет прав на папку с документами. Откройте папку на Google Диске и нажмите «Запросить доступ» — владелец получит запрос по почте. После одобрения вернитесь и обновите страницу.</p>
+    <div class="actions">
+      <button class="btn" type="button" id="noAccessClose">Закрыть</button>
+      <a class="btn primary" id="noAccessOpen" target="_blank" rel="noopener">Открыть папку и запросить доступ</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// ---------- Настройки ----------
+// OAuth Client ID (тип «Веб-приложение») из Google Cloud Console — инструкция в README.
+const CLIENT_ID = '';
+// Папка Questions на Google Диске, куда загружаются документы.
+const FOLDER_ID = '1NFOcMkz-FmjWbH-LIpSlhqEwTjjosHKZ';
+const SUBJECT_PREFIX = 'Вопросы к автору: ';
+const SCOPES = 'https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/userinfo.email';
+const REFRESH_MS = 60000;
+const MAX_BYTES = 50 * 1024 * 1024;
+
+const FOLDER_URL = 'https://drive.google.com/drive/folders/' + FOLDER_ID;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-let password = '';
+let tokenClient = null;
+let token = null;          // { access_token, expires_at }
+let tokenWaiters = [];
+let userEmail = '';
 let docs = [];
 let uploading = [];
 let selectedId = null;
 let view = 'a';
 let timer = null;
+const reportCache = {};    // id письма → { html, parsed }
 
-// ---------- Хранение пароля ----------
-function loadPassword() { try { return localStorage.getItem('pc_password') || ''; } catch (e) { return ''; } }
-function savePassword(p) { try { localStorage.setItem('pc_password', p); } catch (e) {} }
-function forgetPassword() { try { localStorage.removeItem('pc_password'); } catch (e) {} }
+$('folderLink').href = FOLDER_URL;
+$('noAccessOpen').href = FOLDER_URL;
 
-// ---------- Запросы к Apps Script ----------
-async function call(action, extra) {
-  const res = await fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },  // простой запрос без preflight
-    body: JSON.stringify(Object.assign({ action, password }, extra || {})),
+function showError(msg) { $('error').textContent = msg; $('error').hidden = !msg; }
+
+// ---------- Вход через Google ----------
+function initGoogle() {
+  if (!window.google || !google.accounts || !google.accounts.oauth2) return false;
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: SCOPES,
+    callback: (resp) => {
+      const waiters = tokenWaiters; tokenWaiters = [];
+      if (resp.error || !google.accounts.oauth2.hasGrantedAllScopes(resp,
+          'https://www.googleapis.com/auth/drive', 'https://www.googleapis.com/auth/gmail.readonly')) {
+        token = null;
+        waiters.forEach((w) => w.reject(new Error(resp.error || 'not_granted')));
+        return;
+      }
+      token = { access_token: resp.access_token, expires_at: Date.now() + (Number(resp.expires_in) - 60) * 1000 };
+      waiters.forEach((w) => w.resolve(token.access_token));
+    },
+    error_callback: (err) => {
+      const waiters = tokenWaiters; tokenWaiters = [];
+      waiters.forEach((w) => w.reject(new Error(err && err.type === 'popup_closed' ? 'popup_closed' : (err && err.type) || 'popup_failed')));
+    },
   });
-  const data = await res.json();
-  if (!data.ok) {
-    if (data.error === 'unauthorized') { logout('Неверный пароль'); throw new Error('unauthorized'); }
-    throw new Error(data.error || 'Ошибка сервера');
-  }
-  return data;
+  return true;
 }
 
-function showError(msg) {
-  $('error').textContent = msg;
-  $('error').hidden = !msg;
+function requestToken(prompt) {
+  return new Promise((resolve, reject) => {
+    tokenWaiters.push({ resolve, reject });
+    tokenClient.requestAccessToken({ prompt });
+  });
+}
+
+async function accessToken() {
+  if (token && Date.now() < token.expires_at) return token.access_token;
+  return requestToken('');   // тихое продление; при необходимости Google покажет окно
+}
+
+// Окно с объяснением прав перед окном Google
+function askConsent(note) {
+  $('consentNote').textContent = note || '';
+  $('consentNote').hidden = !note;
+  $('consent').showModal();
+}
+$('consentCancel').addEventListener('click', () => $('consent').close());
+$('consentOk').addEventListener('click', async () => {
+  $('consent').close();
+  try {
+    await requestToken('consent');
+    await afterSignIn();
+  } catch (e) {
+    const msg = e.message === 'popup_closed' ? 'Окно Google было закрыто до завершения входа.'
+      : e.message === 'not_granted' || e.message === 'access_denied' ? 'Без разрешений на Google Диск и чтение почты страница не сможет работать. Отметьте оба пункта в окне Google.'
+      : e.message === 'popup_failed' ? 'Браузер заблокировал окно Google. Разрешите всплывающие окна для этого сайта.'
+      : 'Не удалось войти: ' + e.message;
+    askConsent(msg);
+  }
+});
+
+$('signinBtn').addEventListener('click', () => askConsent(''));
+
+async function afterSignIn() {
+  try {
+    const info = await api('https://www.googleapis.com/oauth2/v3/userinfo');
+    userEmail = info.email || '';
+  } catch (e) { userEmail = ''; }
+  $('accountName').textContent = userEmail;
+  try {
+    await api('https://www.googleapis.com/drive/v3/files/' + FOLDER_ID + '?fields=id,capabilities/canAddChildren&supportsAllDrives=true')
+      .then((f) => { if (!f.capabilities || !f.capabilities.canAddChildren) throw Object.assign(new Error('forbidden'), { status: 403 }); });
+  } catch (e) {
+    if (e.status === 403 || e.status === 404) { showNoAccess(); }
+    else showError('Не удалось открыть папку: ' + e.message);
+  }
+  showWorkspace(true);
+}
+
+function showNoAccess() {
+  $('noAccessUser').textContent = userEmail || 'этого аккаунта';
+  if (!$('noAccess').open) $('noAccess').showModal();
+}
+$('noAccessClose').addEventListener('click', () => $('noAccess').close());
+
+$('logout').addEventListener('click', () => {
+  if (token) google.accounts.oauth2.revoke(token.access_token, () => {});
+  token = null; userEmail = ''; docs = []; selectedId = null;
+  showWorkspace(false);
+});
+
+// ---------- Запросы к Google API ----------
+async function api(url, options, retried) {
+  const t = await accessToken();
+  const opts = Object.assign({}, options || {});
+  opts.headers = Object.assign({ Authorization: 'Bearer ' + t }, opts.headers || {});
+  const res = await fetch(url, opts);
+  if (res.status === 401 && !retried) { token = null; return api(url, options, true); }
+  if (!res.ok) {
+    let msg = res.status + '';
+    try { const j = await res.json(); msg = (j.error && (j.error.message || j.error)) || msg; } catch (e) {}
+    throw Object.assign(new Error(msg), { status: res.status });
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+async function listFolder() {
+  const q = "'" + FOLDER_ID + "' in parents and trashed = false and mimeType != 'application/vnd.google-apps.folder'";
+  const url = 'https://www.googleapis.com/drive/v3/files?pageSize=50&orderBy=createdTime desc' +
+    '&supportsAllDrives=true&includeItemsFromAllDrives=true' +
+    '&fields=' + encodeURIComponent('files(id,name,size,mimeType,createdTime,webViewLink)') +
+    '&q=' + encodeURIComponent(q);
+  return (await api(url)).files || [];
+}
+
+// Письма с отчётами: тема → id письма
+async function listReports() {
+  const q = 'in:sent subject:"' + SUBJECT_PREFIX.trim() + '"';
+  const out = {};
+  let pageToken = '';
+  for (let i = 0; i < 5; i++) {
+    const url = 'https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=100&q=' + encodeURIComponent(q) +
+      (pageToken ? '&pageToken=' + pageToken : '');
+    const res = await api(url);
+    for (const m of res.messages || []) {
+      if (reportCache[m.id] && reportCache[m.id].subject) { out[reportCache[m.id].subject] = m.id; continue; }
+      const meta = await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/' + m.id + '?format=metadata&metadataHeaders=Subject');
+      const h = (meta.payload.headers || []).find((x) => x.name.toLowerCase() === 'subject');
+      const subject = h ? h.value.trim() : '';
+      reportCache[m.id] = Object.assign(reportCache[m.id] || {}, { subject });
+      if (subject && !(subject in out)) out[subject] = m.id;
+    }
+    if (!res.nextPageToken) break;
+    pageToken = res.nextPageToken;
+  }
+  return out;
+}
+
+function decodeB64Url(data) {
+  const bin = atob(data.replace(/-/g, '+').replace(/_/g, '/'));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder('utf-8').decode(bytes);
+}
+function findPart(part, mime) {
+  if (!part) return '';
+  if (part.mimeType === mime && part.body && part.body.data) return decodeB64Url(part.body.data);
+  for (const p of part.parts || []) { const r = findPart(p, mime); if (r) return r; }
+  return '';
+}
+async function loadReport(messageId) {
+  const c = reportCache[messageId];
+  if (c && c.parsed) return c;
+  const msg = await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/' + messageId + '?format=full');
+  const html = findPart(msg.payload, 'text/html') || '<pre style="white-space:pre-wrap">' + esc(findPart(msg.payload, 'text/plain')) + '</pre>';
+  reportCache[messageId] = Object.assign(c || {}, { html, parsed: parseReport(html) });
+  return reportCache[messageId];
+}
+
+async function uploadFile(file, name) {
+  const t = await accessToken();
+  const init = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,name,webViewLink', {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + t,
+      'Content-Type': 'application/json; charset=UTF-8',
+      'X-Upload-Content-Type': file.type || 'application/octet-stream',
+      'X-Upload-Content-Length': String(file.size),
+    },
+    body: JSON.stringify({ name, parents: [FOLDER_ID] }),
+  });
+  if (init.status === 403 || init.status === 404) { showNoAccess(); throw new Error('нет доступа к папке'); }
+  if (!init.ok) throw new Error('Google Диск ответил ' + init.status);
+  const location = init.headers.get('Location');
+  if (!location) throw new Error('Google Диск не вернул адрес загрузки');
+  const put = await fetch(location, { method: 'PUT', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file });
+  if (!put.ok) throw new Error('Загрузка прервалась (' + put.status + ')');
+  return put.json();
 }
 
 // ---------- Разбор отчёта ----------
@@ -210,11 +409,7 @@ function parseReport(html) {
     });
     return { html: nodes.map((n) => n.outerHTML).join(''), count };
   };
-  return {
-    a: section(pick('Лингвист', 'А.')),
-    b: section(pick('Техническ', 'Б.')),
-    full: doc.body ? doc.body.innerHTML : html,
-  };
+  return { a: section(pick('Лингвист', 'А.')), b: section(pick('Техническ', 'Б.')), full: doc.body ? doc.body.innerHTML : html };
 }
 
 function reportDoc(body) {
@@ -226,14 +421,16 @@ function reportDoc(body) {
 
 // ---------- Отрисовка ----------
 function sizeLabel(bytes) {
+  bytes = Number(bytes || 0);
   if (!bytes) return '';
   return bytes > 1048576 ? (bytes / 1048576).toFixed(1) + ' МБ' : Math.max(1, Math.round(bytes / 1024)) + ' КБ';
 }
-function extLabel(name) {
+function extLabel(name, mime) {
+  if (mime === 'application/vnd.google-apps.document') return 'Google Документ';
+  if (mime === 'application/vnd.google-apps.spreadsheet') return 'Google Таблица';
   const dot = name.lastIndexOf('.');
   return dot > 0 ? name.slice(dot + 1).toUpperCase() : 'Файл';
 }
-
 function allRows() {
   return uploading.map((u) => ({ id: 'up:' + u.name, name: u.name, size: u.size, status: 'uploading' })).concat(docs);
 }
@@ -244,9 +441,8 @@ function renderRows() {
   $('rows').innerHTML = rows.map((d) => {
     const status = d.status === 'done' ? ['Проверен', 'done']
       : d.status === 'uploading' ? ['Загружается', 'work'] : ['Ожидает проверки', 'queue'];
-    const count = d.status === 'done' && d.parsed
-      ? ((d.parsed.a ? d.parsed.a.count : 0) + (d.parsed.b ? d.parsed.b.count : 0)) : '—';
-    const meta = [extLabel(d.name), sizeLabel(d.size)].filter(Boolean).join(' · ');
+    const count = d.status === 'done' && d.parsed ? ((d.parsed.a ? d.parsed.a.count : 0) + (d.parsed.b ? d.parsed.b.count : 0)) : '—';
+    const meta = [extLabel(d.name, d.mimeType), sizeLabel(d.size)].filter(Boolean).join(' · ');
     return '<tr class="row" tabindex="0" data-id="' + esc(d.id) + '" aria-selected="' + (d.id === selectedId) + '">' +
       '<td><div class="fname">' + esc(d.name) + '</div><div class="meta">' + esc(meta) + '</div></td>' +
       '<td><span class="pill ' + status[1] + '">' + status[0] + '</span></td>' +
@@ -264,16 +460,16 @@ function renderPanel() {
   $('panel').hidden = !d;
   if (!d) return;
   $('title').textContent = d.name;
-  $('openFile').hidden = !d.url;
-  if (d.url && d.url.startsWith('https://')) $('openFile').href = d.url;
+  const link = d.webViewLink && d.webViewLink.startsWith('https://') ? d.webViewLink : '';
+  $('openFile').hidden = !link;
+  if (link) $('openFile').href = link;
 
   const done = d.status === 'done' && d.parsed;
   $('result').hidden = !done;
   $('pending').hidden = !!done;
   if (!done) {
-    $('pending').textContent = d.status === 'uploading'
-      ? 'Файл загружается на Google Диск…'
-      : 'Файл ждёт проверки. Агент запускается каждый час с 8:00 до 22:00, результат появится здесь автоматически.';
+    $('pending').textContent = d.status === 'uploading' ? 'Файл загружается на Google Диск…'
+      : 'Файл на Google Диске и ждёт проверки. Агент запускается каждый час с 8:00 до 22:00, результат появится здесь автоматически.';
     return;
   }
   const p = d.parsed;
@@ -288,7 +484,7 @@ function renderPanel() {
 }
 
 function render() {
-  if (!selectedId && allRows().length) selectedId = allRows()[0].id;
+  if (!selectedId || !allRows().some((r) => r.id === selectedId)) selectedId = allRows().length ? allRows()[0].id : null;
   renderRows();
   renderPanel();
 }
@@ -296,40 +492,51 @@ function render() {
 // ---------- Действия ----------
 async function refresh() {
   try {
-    const data = await call('list');
-    docs = data.files.map((f) => Object.assign(f, { parsed: f.reportHtml ? parseReport(f.reportHtml) : null }));
+    const [files, reports] = await Promise.all([listFolder(), listReports()]);
+    const next = [];
+    for (const f of files) {
+      const mid = reports[(SUBJECT_PREFIX + f.name).trim()];
+      let parsed = null;
+      if (mid) { try { parsed = (await loadReport(mid)).parsed; } catch (e) {} }
+      next.push(Object.assign(f, { status: mid ? 'done' : 'queue', parsed }));
+    }
+    docs = next;
     const pending = docs.filter((d) => d.status !== 'done').length;
     $('statusLine').textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) +
       (pending ? ' · ожидают проверки: ' + pending : '');
     showError('');
     render();
   } catch (e) {
-    if (e.message !== 'unauthorized') showError('Не удалось получить список: ' + e.message);
+    if (e.status === 403 || e.status === 404) showNoAccess();
+    else showError('Не удалось обновить список: ' + e.message);
   }
 }
 
-function readBase64(file) {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(String(r.result).split(',')[1] || '');
-    r.onerror = () => reject(new Error('Не удалось прочитать файл'));
-    r.readAsDataURL(file);
-  });
+// Имя занято, если такой файл уже есть в папке или по нему уже было письмо
+async function freeName(name) {
+  const reports = await listReports();
+  const taken = (n) => docs.some((d) => d.name === n) || ((SUBJECT_PREFIX + n).trim() in reports);
+  if (!taken(name)) return name;
+  const dot = name.lastIndexOf('.');
+  const base = dot > 0 ? name.slice(0, dot) : name;
+  const ext = dot > 0 ? name.slice(dot) : '';
+  for (let i = 2; i < 100; i++) { const c = base + ' (' + i + ')' + ext; if (!taken(c)) return c; }
+  return base + ' ' + Date.now() + ext;
 }
 
 async function uploadFiles(list) {
   for (const f of Array.from(list)) {
-    if (f.size > MAX_BYTES) { showError('Файл «' + f.name + '» больше 20 МБ'); continue; }
+    if (f.size > MAX_BYTES) { showError('Файл «' + f.name + '» больше 50 МБ'); continue; }
     const item = { name: f.name, size: f.size };
     uploading.push(item);
     selectedId = 'up:' + f.name;
     render();
     try {
-      const data = await readBase64(f);
-      const res = await call('upload', { name: f.name, mimeType: f.type || 'application/octet-stream', data });
-      selectedId = res.file.id;
+      const name = await freeName(f.name);
+      const res = await uploadFile(f, name);
+      selectedId = res.id;
     } catch (e) {
-      if (e.message !== 'unauthorized') showError('Не удалось загрузить «' + f.name + '»: ' + e.message);
+      showError('Не удалось загрузить «' + f.name + '»: ' + e.message);
     } finally {
       uploading = uploading.filter((u) => u !== item);
     }
@@ -339,9 +546,8 @@ async function uploadFiles(list) {
 
 function showWorkspace(on) {
   $('workspace').hidden = !on;
-  $('upload').hidden = !on;
-  $('logout').hidden = !on;
-  $('login').hidden = on;
+  $('account').hidden = !on;
+  $('signin').hidden = on;
   clearInterval(timer);
   if (on) {
     refresh();
@@ -349,41 +555,22 @@ function showWorkspace(on) {
   }
 }
 
-function logout(message) {
-  password = '';
-  forgetPassword();
-  docs = [];
-  selectedId = null;
-  showWorkspace(false);
-  showError(message || '');
-}
-
-$('login').addEventListener('submit', (e) => {
-  e.preventDefault();
-  password = $('pw').value;
-  if ($('remember').checked) savePassword(password);
-  $('pw').value = '';
-  showError('');
-  showWorkspace(true);
-});
-$('logout').addEventListener('click', () => logout(''));
 $('tab-a').addEventListener('click', () => { view = 'a'; renderPanel(); });
 $('tab-b').addEventListener('click', () => { view = 'b'; renderPanel(); });
 $('full').addEventListener('click', () => { view = view === 'full' ? 'a' : 'full'; renderPanel(); });
 
 const fileInput = $('file'), drop = $('drop');
-$('upload').addEventListener('click', () => fileInput.click());
 fileInput.addEventListener('change', () => { uploadFiles(fileInput.files); fileInput.value = ''; });
 ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', (e) => uploadFiles(e.dataTransfer.files));
 
-if (!API_URL) {
-  $('setup').hidden = false;
-} else {
-  password = loadPassword();
-  showWorkspace(!!password);
+function start() {
+  if (!CLIENT_ID) { $('setup').hidden = false; return; }
+  if (!initGoogle()) { setTimeout(start, 200); return; }
+  $('signin').hidden = false;
 }
+window.addEventListener('load', start);
 </script>
 </body>
 </html>
